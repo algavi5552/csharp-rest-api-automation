@@ -1,8 +1,8 @@
-﻿using System;
+using System;
 using System.Net.Http;
 using System.Net.Http.Json;
 
-namespace TestProject1
+namespace RestApiAutomation.Tests
 {
     internal class ApiClient : IDisposable
     {
