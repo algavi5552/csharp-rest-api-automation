@@ -4,6 +4,8 @@ REST API automation testing framework built with **C#**, **NUnit**, and **HttpCl
 
 ## About the Project
 
+![.NET API Tests](https://github.com/algavi5552/csharp-rest-api-automation/actions/workflows/dotnet.yml/badge.svg)
+
 This project is a learning and practical development project focused on building REST API automation testing skills and developing a reusable API testing framework.
 
 The project uses [JSONPlaceholder](https://jsonplaceholder.typicode.com/) as a practice REST API.
