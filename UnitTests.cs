@@ -2,7 +2,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
-using TestProject1;
+namespace RestApiAutomation.Tests;
 
 [TestFixture]
 public class UserApiTests
