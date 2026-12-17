@@ -1,5 +1,7 @@
-﻿using System;
+﻿using Newtonsoft.Json.Linq;
+using System;
 using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Net.Http.Json;
 
 namespace RestApiAutomation.Tests
@@ -8,12 +10,13 @@ namespace RestApiAutomation.Tests
     {
         private readonly HttpClient _httpClient;
 
-        public ApiClient(string baseUrl)
+        public ApiClient(string baseUrl, string token)
         {
             _httpClient = new HttpClient
             {
                 BaseAddress = new Uri(baseUrl)
             };
+            _httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
         }
 
         public Task<HttpResponseMessage> GetAsync(string endpoint)

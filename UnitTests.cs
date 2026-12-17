@@ -12,7 +12,10 @@ public class UserApiTests
     [SetUp]
     public void SetUp()
     {
-        ApiClient = new ApiClient(BaseAddress);
+        ApiClient = new ApiClient(
+            ConfigurationManager.BaseUrl,
+            ConfigurationManager.Token
+        );
     }
 
     [TearDown]
@@ -20,8 +23,6 @@ public class UserApiTests
     {
         ApiClient.Dispose();
     }
-
-    private const string BaseAddress = "https://jsonplaceholder.typicode.com";
 
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
