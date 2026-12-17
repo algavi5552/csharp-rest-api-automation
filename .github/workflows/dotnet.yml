@@ -32,8 +32,5 @@ jobs:
 
       - name: Run API tests
         run: dotnet test RestApiAutomation.Tests.slnx --configuration Release --no-build --no-restore --verbosity normal
-
-        - name: Run API tests
-        run: dotnet test RestApiAutomation.Tests.slnx --configuration Release --no-build --no-restore --verbosity normal
         env:
-        ApiSettings__Token: ${{ secrets.API_TOKEN }}
+          ApiSettings__Token: ${{ secrets.API_TOKEN }}
