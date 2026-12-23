@@ -57,4 +57,55 @@ public class UserApiTests
 
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.NotFound));
     }
+
+    [Test]
+    public void ApiClient_ShouldHaveAuthorizationHeader()
+    {
+        Assert.That(_apiClient.HasAuthorizationHeader(), Is.True);
+    }
+
+    [Test]
+    public async Task GetAsync_ShouldSendBearerTokenInAuthorizationHeader()
+    {
+        // Arrange
+        var handler = new TestHttpMessageHandler();
+
+            Assert.That(
+        ConfigurationManager.Token,
+        Is.Not.Null.And.Not.Empty,
+        "Token is missing from configuration");
+
+        using var apiClient = new ApiClient(
+            ConfigurationManager.BaseUrl,
+            ConfigurationManager.Token,
+            handler);
+
+        // Act
+        using var response = await apiClient.GetAsync("/users/1");
+
+        // Assert
+        Assert.That(
+            handler.AuthorizationHeader,
+            Is.EqualTo($"Bearer {ConfigurationManager.Token}"));
+    }
+
+    [Test]
+    public async Task GetAsync_ShouldSendAcceptHeaderAsJson()
+    {
+        // Arrange
+        var handler = new TestHttpMessageHandler();
+
+        using var apiClient = new ApiClient(
+            ConfigurationManager.BaseUrl,
+            ConfigurationManager.Token,
+            handler);
+
+        // Act
+        using var response = await apiClient.GetAsync("/users/1");
+
+        // Assert
+        Assert.That(
+            handler.AcceptHeader,
+            Is.EqualTo("application/json"));
+    }
 }

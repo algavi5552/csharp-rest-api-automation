@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "RestApiAutomation.Tests": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "ApiSettings__Token": " test-token-123"
+      }
+    }
+  }
+}

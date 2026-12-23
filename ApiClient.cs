@@ -1,7 +1,4 @@
-﻿using Newtonsoft.Json.Linq;
-using System;
-using System.Net.Http;
-using System.Net.Http.Headers;
+﻿using System.Net.Http.Headers;
 using System.Net.Http.Json;
 
 namespace RestApiAutomation.Tests
@@ -10,13 +7,19 @@ namespace RestApiAutomation.Tests
     {
         private readonly HttpClient _httpClient;
 
-        public ApiClient(string baseUrl, string token)
+        public ApiClient(string baseUrl, string token, HttpMessageHandler? handler = null)
         {
-            _httpClient = new HttpClient
-            {
-                BaseAddress = new Uri(baseUrl)
-            };
-            _httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+                _httpClient = handler == null
+                    ? new HttpClient()
+                    : new HttpClient(handler);
+
+                _httpClient.BaseAddress = new Uri(baseUrl);
+
+                _httpClient.DefaultRequestHeaders.Authorization =
+                    new AuthenticationHeaderValue("Bearer", token);
+
+                _httpClient.DefaultRequestHeaders.Accept.Add(
+                    new MediaTypeWithQualityHeaderValue("application/json"));
         }
 
         public Task<HttpResponseMessage> GetAsync(string endpoint)
@@ -48,10 +51,26 @@ namespace RestApiAutomation.Tests
             return _httpClient.DeleteAsync(endpoint);
         }
 
-        
+        public bool HasAuthorizationHeader()
+        {
+            return _httpClient.DefaultRequestHeaders.Authorization != null;
+        }
+
         public void Dispose()
         {
             _httpClient.Dispose();
+        }
+
+        public async Task<HttpResponseMessage> GetAsync(
+            string endpoint,
+            string requestId)
+        {
+            using var request = new HttpRequestMessage(
+                HttpMethod.Get, endpoint);
+
+            request.Headers.Add("X-Request-Id", requestId);
+
+            return await _httpClient.SendAsync(request);
         }
     }
 }
